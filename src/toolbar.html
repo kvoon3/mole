@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>摩尔庄园</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    display: flex; align-items: center; gap: 4px; box-sizing: border-box;
+    height: 38px; padding: 0 8px; background: #ececec; border-bottom: 1px solid #c9c9c9;
+    font: 13px -apple-system, "PingFang SC", sans-serif; -webkit-user-select: none;
+  }
+  button {
+    width: 30px; height: 26px; flex: none; font: 15px/1 -apple-system, sans-serif;
+    color: #333; border: 0; border-radius: 5px; background: transparent;
+  }
+  button:hover:not(:disabled) { background: #dcdcdc; }
+  button:active:not(:disabled) { background: #cfcfcf; }
+  button:disabled { color: #b0b0b0; }
+  input {
+    flex: 1; height: 26px; box-sizing: border-box; padding: 0 8px; color: #222;
+    font: 12px Menlo, monospace; border: 1px solid #c2c2c2; border-radius: 5px; background: #fff;
+  }
+  input:focus { outline: none; border-color: #4a90d9; }
+</style>
+</head>
+<body>
+<button id="back" title="后退 (⌘[)">←</button>
+<button id="fwd" title="前进 (⌘])">→</button>
+<button id="reload" title="刷新 (⌘R)">⟳</button>
+<input id="url" spellcheck="false" placeholder="输入网址后回车">
+<script>
+  const { ipcRenderer } = require('electron');
+  const url = document.getElementById('url');
+  const back = document.getElementById('back');
+  const fwd = document.getElementById('fwd');
+  const reload = document.getElementById('reload');
+  let editing = false;
+
+  const send = (action, value) => ipcRenderer.send('toolbar', { action: action, url: value });
+  back.onclick = () => send('back');
+  fwd.onclick = () => send('forward');
+  reload.onclick = () => send('reload');
+
+  url.addEventListener('focus', () => {
+    editing = true;
+    send('edit');
+    url.select();
+  });
+  url.addEventListener('blur', () => {
+    editing = false;
+    send('blur');
+  });
+  url.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { send('go', url.value.trim()); url.blur(); }
+    if (e.key === 'Escape') url.blur();
+  });
+
+  // 主进程推送当前地址与前进/后退可用状态
+  ipcRenderer.on('state', (e, s) => {
+    back.disabled = !s.canGoBack;
+    fwd.disabled = !s.canGoForward;
+    if (!editing) url.value = s.url;
+  });
+  ipcRenderer.on('focus-url', () => { url.focus(); url.select(); });
+  window.addEventListener('load', () => ipcRenderer.send('toolbar', { action: 'ready' }));
+</script>
+</body>
+</html>

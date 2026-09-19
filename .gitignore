@@ -1,0 +1,8 @@
+# 原始发行包（88MB），scripts/build.sh 会自动下载
+vendor/
+
+# 组装产物
+dist/
+
+# macOS
+.DS_Store
