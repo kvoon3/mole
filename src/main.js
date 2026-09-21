@@ -1,4 +1,4 @@
-// 摩尔庄园 微端（Electron 外壳 fork）
+// 通用 Flash 游戏客户端（Electron 外壳）
 //
 // 结构：主窗口顶上两层壳——标签栏 28px + 工具栏 38px（都在 toolbar.html 里），
 // 下面整块给网页。网页跑在 BrowserView 里：一个标签一个 view，只有当前标签挂在
@@ -21,10 +21,10 @@ const ipcMain = electron.ipcMain;
 
 const width = configuration.width || 960;
 const height = configuration.height || 560;
-const appUrl = configuration.appUrl || 'http://mole.61.com/';
+const appUrl = configuration.appUrl || 'http://4399.com';
 const keyboardResizable = configuration.keyboardResizable || false;
 const resizable = configuration.resizable || false;
-const isDev = !!process.env.MOLE_DEV; // scripts/dev.sh 会带上，正式包不带
+const isDev = !!process.env.BETTER_FLASH_DEV; // scripts/mole.ts 的 dev 会带上，正式包不带
 // 标签栏 + 工具栏的总高，改这里要同步改 toolbar.html 里的样式
 const CHROME_HEIGHT = 28 + 38;
 

@@ -1,12 +1,8 @@
 {
-  "name": "mole-client",
+  "name": "better-flash",
+  "productName": "BetterFlash",
   "version": "0.1.0",
-  "description": "摩尔庄园微端 - 带浏览器工具栏的 Electron 外壳",
+  "description": "通用 Flash 游戏客户端（Electron 外壳）",
   "main": "main.js",
-  "scripts": {
-    "build": "scripts/build.sh",
-    "build:dmg": "scripts/build.sh --dmg",
-    "install:app": "scripts/install.sh"
-  },
   "license": "MIT"
 }

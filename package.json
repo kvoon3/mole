@@ -1,8 +1,8 @@
 {
-  "name": "mole-client",
+  "name": "better-flash",
   "version": "0.1.0",
   "private": true,
-  "description": "摩尔庄园微端外壳：dev 脚本 + 组装/安装",
+  "description": "BetterFlash：通用 Flash 游戏客户端（Electron 11 + Pepper Flash）",
   "packageManager": "bun@1.4.0",
   "scripts": {
     "dev": "bun scripts/mole.ts dev",
@@ -14,6 +14,7 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@electron/packager": "^20.3.0",
     "@types/bun": "^1.4.2",
     "typescript": "^7.0.2"
   }

@@ -1,14 +1,15 @@
 #!/usr/bin/env bun
-// 冒烟测试：驱动真实窗口，验证地址栏 / 后退 / 前进 / 刷新 / 标签页
+// 冒烟测试：驱动真实窗口，验证 Flash 插件 / 地址栏 / 后退 / 前进 / 刷新 / 标签页
 //
 //   bun scripts/smoke-test.ts [app路径]
 //
 // 用全局 WebSocket 连 CDP（bun 自带，Node 22+ 也行）。会先关掉正在运行的实例。
 // 之所以用真实窗口而不是单测：遥控逻辑里最脆的一环是 BrowserView 抢键盘焦点，
-// 还有菜单栏/快捷键这类只有真跑起来才暴露的问题。
+// 还有菜单栏/快捷键/Flash 插件这类只有真跑起来才暴露的问题。
 
 import { execSync, spawn } from "node:child_process";
 import http from "node:http";
+import { APP_NAME } from "./app.ts";
 
 type Target = { url: string; webSocketDebuggerUrl: string };
 type Cdp = {
@@ -17,8 +18,8 @@ type Cdp = {
   close: () => void;
 };
 
-const APP = process.argv[2] || "/Applications/摩尔庄园.app";
-const BIN = `${APP}/Contents/MacOS/摩尔庄园`;
+const APP = process.argv[2] || `/Applications/${APP_NAME}.app`;
+const BIN = `${APP}/Contents/MacOS/${APP_NAME}`;
 const PORT = process.env.PORT || 9222;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -66,7 +67,7 @@ const check = (label: string, ok: boolean, detail?: unknown) => {
 };
 
 (async () => {
-  try { execSync('pkill -f "MacOS/摩尔庄园"', { stdio: "ignore" }); } catch {}
+  try { execSync(`pkill -f "MacOS/${APP_NAME}"`, { stdio: "ignore" }); } catch {}
   await sleep(1500);
 
   spawn(BIN, [`--remote-debugging-port=${PORT}`], { stdio: "ignore" });
@@ -121,6 +122,18 @@ const check = (label: string, ok: boolean, detail?: unknown) => {
   check("起始页已加载且已落定", !!start, start);
   check("地址栏同步当前地址", (await evaluate('document.getElementById("url").value')) === start);
   check("落定后无历史可后退", (await evaluate('document.getElementById("back").disabled')) === true);
+
+  console.log("\nFlash");
+  const page0 = (await targets()).find((t) => !t.url.includes("toolbar.html"));
+  if (!page0) throw new Error("没找到页面 target");
+  const probe = await connect(page0.webSocketDebuggerUrl);
+  const pluginNames = await probe.send("Runtime.evaluate", {
+    expression: 'Array.from(navigator.plugins).map((p) => p.name).join(",")',
+    returnByValue: true
+  });
+  probe.close();
+  const plugins = String(pluginNames.result?.result?.value);
+  check("Pepper Flash 插件已加载", plugins.includes("Shockwave Flash"), plugins);
 
   console.log("\n导航");
   await type("example.com");
@@ -187,6 +200,6 @@ const check = (label: string, ok: boolean, detail?: unknown) => {
   console.error("出错：", e instanceof Error ? e.message : String(e));
   failed++;
 }).finally(() => {
-  try { execSync('pkill -f "MacOS/摩尔庄园"', { stdio: "ignore" }); } catch {}
+  try { execSync(`pkill -f "MacOS/${APP_NAME}"`, { stdio: "ignore" }); } catch {}
   setTimeout(() => process.exit(failed ? 1 : 0), 500);
 });
