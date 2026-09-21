@@ -6,31 +6,56 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
-    display: flex; align-items: center; gap: 4px; box-sizing: border-box;
-    height: 38px; padding: 0 8px; background: #ececec; border-bottom: 1px solid #c9c9c9;
+    display: flex; flex-direction: column;
     font: 13px -apple-system, "PingFang SC", sans-serif; -webkit-user-select: none;
   }
-  button {
+  /* 标签栏 28px，跟 main.js 的 CHROME_HEIGHT 对上 */
+  #tabbar {
+    flex: none; display: flex; align-items: stretch; height: 28px; box-sizing: border-box;
+    background: #dcdcdc; border-bottom: 1px solid #c9c9c9; overflow-x: auto;
+  }
+  .tab {
+    display: flex; align-items: center; gap: 6px; flex: 0 1 180px; min-width: 70px;
+    padding: 0 6px 0 10px; color: #555; cursor: default; border-right: 1px solid #c9c9c9;
+  }
+  .tab.active { background: #f7f7f7; color: #111; }
+  .tab .name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tab .x {
+    flex: none; width: 16px; height: 16px; padding: 0;
+    font: 12px/16px -apple-system, sans-serif;
+    color: #888; border: 0; border-radius: 4px; background: transparent;
+  }
+  .tab .x:hover { background: #c4c4c4; color: #333; }
+  /* 工具栏 38px，跟 main.js 的 CHROME_HEIGHT 对上 */
+  #bar {
+    flex: none; display: flex; align-items: center; gap: 4px; box-sizing: border-box;
+    height: 38px; padding: 0 8px; background: #ececec; border-bottom: 1px solid #c9c9c9;
+  }
+  #bar button {
     width: 30px; height: 26px; flex: none; font: 15px/1 -apple-system, sans-serif;
     color: #333; border: 0; border-radius: 5px; background: transparent;
   }
-  button:hover:not(:disabled) { background: #dcdcdc; }
-  button:active:not(:disabled) { background: #cfcfcf; }
-  button:disabled { color: #b0b0b0; }
-  input {
+  #bar button:hover:not(:disabled) { background: #dcdcdc; }
+  #bar button:active:not(:disabled) { background: #cfcfcf; }
+  #bar button:disabled { color: #b0b0b0; }
+  #bar input {
     flex: 1; height: 26px; box-sizing: border-box; padding: 0 8px; color: #222;
     font: 12px Menlo, monospace; border: 1px solid #c2c2c2; border-radius: 5px; background: #fff;
   }
-  input:focus { outline: none; border-color: #4a90d9; }
+  #bar input:focus { outline: none; border-color: #4a90d9; }
 </style>
 </head>
 <body>
-<button id="back" title="后退 (⌘[)">←</button>
-<button id="fwd" title="前进 (⌘])">→</button>
-<button id="reload" title="刷新 (⌘R)">⟳</button>
-<input id="url" spellcheck="false" placeholder="输入网址后回车">
+<div id="tabbar"></div>
+<div id="bar">
+  <button id="back" title="后退 (⌘[)">←</button>
+  <button id="fwd" title="前进 (⌘])">→</button>
+  <button id="reload" title="刷新 (⌘R)">⟳</button>
+  <input id="url" spellcheck="false" placeholder="输入网址后回车">
+</div>
 <script>
   const { ipcRenderer } = require('electron');
+  const tabbar = document.getElementById('tabbar');
   const url = document.getElementById('url');
   const back = document.getElementById('back');
   const fwd = document.getElementById('fwd');
@@ -54,6 +79,30 @@
   url.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { send('go', url.value.trim()); url.blur(); }
     if (e.key === 'Escape') url.blur();
+  });
+
+  // 标签栏：主进程推列表，点标签切换，点 × 关闭
+  ipcRenderer.on('tabs', (e, s) => {
+    tabbar.textContent = '';
+    s.list.forEach((tab, i) => {
+      const el = document.createElement('div');
+      el.className = i === s.active ? 'tab active' : 'tab';
+      el.title = tab.url;
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = tab.title;
+      const x = document.createElement('button');
+      x.className = 'x';
+      x.textContent = '×';
+      x.onclick = (ev) => {
+        ev.stopPropagation();
+        ipcRenderer.send('toolbar', { action: 'close', index: i });
+      };
+      el.onclick = () => ipcRenderer.send('toolbar', { action: 'switch', index: i });
+      el.appendChild(name);
+      el.appendChild(x);
+      tabbar.appendChild(el);
+    });
   });
 
   // 主进程推送当前地址与前进/后退可用状态

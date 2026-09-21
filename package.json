@@ -1,0 +1,20 @@
+{
+  "name": "mole-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "摩尔庄园微端外壳：dev 脚本 + 组装/安装",
+  "packageManager": "bun@1.4.0",
+  "scripts": {
+    "dev": "bun scripts/mole.ts dev",
+    "build": "bun scripts/mole.ts build",
+    "build:dmg": "bun scripts/mole.ts build --dmg",
+    "install:app": "bun scripts/mole.ts install",
+    "test": "bun scripts/smoke-test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^7.0.2"
+  }
+}
