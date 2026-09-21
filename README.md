@@ -57,7 +57,9 @@ scripts/app.ts       应用身份：名字 / bundle id / Electron 版本，改�
 scripts/mole.ts      dev / build / install 一条龙
 scripts/smoke-test.ts 冒烟测试（驱动真实窗口）
 src/                 app 本体，打包时整个塞进 Contents/Resources/app
-  main.js            主进程：窗口、标签页、BrowserView、工具栏 IPC、快捷键
+  main.js            主进程入口：config、Flash 插件、开窗口、启动装配
+  tabs.js            标签页 / BrowserView / 工具栏 IPC
+  shortcuts.js       应用菜单 + 全局快捷键
   toolbar.html       标签栏 + 工具栏页面
   config.json        启动参数
   package.json       app 元信息（productName 决定 userData 目录）
@@ -73,7 +75,7 @@ bun run dev                                  # 跑 src/，带 devtools
 bun run dev -- --remote-debugging-port=9222  # 顺便开调试端口
 ```
 
-- 改 `main.js`：重启 `bun run dev`
+- 改 `main.js` / `tabs.js` / `shortcuts.js`：重启 `bun run dev`
 - 改 `toolbar.html` / `config.json`：在 devtools 里刷新，不用重启
 - dev 包在 `dist/BetterFlash-dev.app`，它的 `Contents/Resources/app` 是指向 `src/` 的软链，
   所以源码改动都是「活的」
