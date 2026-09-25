@@ -16,10 +16,19 @@
   }
   .tab {
     display: flex; align-items: center; gap: 6px; flex: 0 1 180px; min-width: 70px;
-    padding: 0 6px 0 10px; color: #555; cursor: default; border-right: 1px solid #c9c9c9;
+    padding: 0 6px 0 4px; color: #555; cursor: default; border-right: 1px solid #c9c9c9;
   }
   .tab.active { background: #f7f7f7; color: #111; }
   .tab .name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  /* 标签上的静音图标：浏览器那样，有声或已静音时显示，悬停也露出来（占位不变，不会跳） */
+  .tab .sound {
+    flex: none; width: 18px; height: 16px; padding: 0;
+    font: 11px/16px -apple-system, sans-serif;
+    color: #666; border: 0; border-radius: 4px; background: transparent; visibility: hidden;
+  }
+  .tab:hover .sound, .tab.muted .sound, .tab.audible .sound { visibility: visible; }
+  .tab .sound:hover { background: #c4c4c4; }
+  .tab.muted .sound { color: #b45; }
   .tab .x {
     flex: none; width: 16px; height: 16px; padding: 0;
     font: 12px/16px -apple-system, sans-serif;
@@ -81,13 +90,22 @@
     if (e.key === 'Escape') url.blur();
   });
 
-  // 标签栏：主进程推列表，点标签切换，点 × 关闭
+  // 标签栏：主进程推列表，点标签切换，点 × 关闭，点喇叭切静音
   ipcRenderer.on('tabs', (e, s) => {
     tabbar.textContent = '';
     s.list.forEach((tab, i) => {
       const el = document.createElement('div');
-      el.className = i === s.active ? 'tab active' : 'tab';
+      el.className =
+        'tab' + (i === s.active ? ' active' : '') + (tab.muted ? ' muted' : '') + (tab.audible ? ' audible' : '');
       el.title = tab.url;
+      const sound = document.createElement('button');
+      sound.className = 'sound';
+      sound.textContent = tab.muted ? '🔇' : '🔊';
+      sound.title = (tab.muted ? '取消静音' : '静音') + '这个标签页';
+      sound.onclick = (ev) => {
+        ev.stopPropagation(); // 别把点击当成“切标签”
+        ipcRenderer.send('toolbar', { action: 'mute', index: i });
+      };
       const name = document.createElement('span');
       name.className = 'name';
       name.textContent = tab.title;
@@ -99,6 +117,7 @@
         ipcRenderer.send('toolbar', { action: 'close', index: i });
       };
       el.onclick = () => ipcRenderer.send('toolbar', { action: 'switch', index: i });
+      el.appendChild(sound);
       el.appendChild(name);
       el.appendChild(x);
       tabbar.appendChild(el);

@@ -12,7 +12,7 @@ const ipcMain = electron.ipcMain;
 const CHROME_HEIGHT = 28 + 38;
 
 let win = null; // 主窗口，init() 装进来，关窗后置回 null
-const tabs = []; // { view, title, url }
+const tabs = []; // { view, title, url, muted, audible }
 let active = -1;
 
 function init(window) {
@@ -65,8 +65,35 @@ function pushTabs() {
   if (!win || win.isDestroyed()) return;
   win.webContents.send('tabs', {
     active: active,
-    list: tabs.map((t) => ({ title: t.title || t.url || '新标签页', url: t.url }))
+    list: tabs.map((t) => ({ title: t.title || t.url || '新标签页', url: t.url, muted: t.muted, audible: t.audible }))
   });
+}
+
+// Electron 11 还没有 audio-state-changed 事件，所以每秒问一次（很便宜，有变化才推）
+setInterval(() => {
+  let changed = false;
+  tabs.forEach((t) => {
+    const wc = t.view.webContents;
+    if (wc.isDestroyed()) return;
+    const audible = wc.isCurrentlyAudible();
+    if (audible !== t.audible) { t.audible = audible; changed = true; }
+  });
+  if (changed) pushTabs();
+}, 1000);
+
+// 静音是每个标签各管各的：状态挂在标签上，切来切去不会串。
+// Flash 的声音也走 renderer 的音频输出，setAudioMuted 管得住。
+function setMuted(i, on) {
+  const t = tabs[i];
+  if (!t) return;
+  t.muted = !!on;
+  t.view.webContents.setAudioMuted(t.muted);
+  pushTabs();
+}
+
+function toggleMute(i) {
+  const t = i >= 0 && i < tabs.length ? tabs[i] : activeTab();
+  if (t) setMuted(tabs.indexOf(t), !t.muted);
 }
 
 // 开一个标签。页面里 window.open / target=_blank 开出来的窗口都走这里，
@@ -78,7 +105,7 @@ function createTab(url, activate) {
       contextIsolation: false
     }
   });
-  const index = tabs.push({ view: view, title: '', url: '' }) - 1;
+  const index = tabs.push({ view: view, title: '', url: '', muted: false, audible: false }) - 1;
   const tab = tabs[index];
   const wc = view.webContents;
 
@@ -139,6 +166,7 @@ function wireToolbar() {
     if (msg.action === 'ready') { pushTabs(); push(); return; }
     if (msg.action === 'switch') { switchTab(msg.index); return; }
     if (msg.action === 'close') { closeTab(msg.index); return; }
+    if (msg.action === 'mute') { toggleMute(msg.index); return; }
     const t = activeTab();
     if (!t) return;
     const wc = t.view.webContents;
@@ -157,6 +185,8 @@ module.exports = {
   createTab,
   switchTab,
   closeTab,
+  toggleMute,
+  setMuted,
   activeIndex,
   activeView,
   attachView,

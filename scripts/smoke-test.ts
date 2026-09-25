@@ -8,6 +8,8 @@
 // 还有菜单栏/快捷键/Flash 插件这类只有真跑起来才暴露的问题。
 
 import { execSync, spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import http from "node:http";
 import { APP_NAME } from "./app.ts";
 
@@ -18,7 +20,14 @@ type Cdp = {
   close: () => void;
 };
 
-const APP = process.argv[2] || `/Applications/${APP_NAME}.app`;
+const APP = process.argv[2] || devOrInstalled();
+
+// 开发目录里优先测 dev 包（它的 Contents/Resources/app 是指向 src/ 的软链，改了什么就是什么）；
+// 只有 dev 包不在（比如刚 clone）才退回 /Applications 里的安装版。
+function devOrInstalled(): string {
+  const dev = join(import.meta.dir, "..", "dist", `${APP_NAME}-dev.app`);
+  return existsSync(dev) ? dev : `/Applications/${APP_NAME}.app`;
+}
 const BIN = `${APP}/Contents/MacOS/${APP_NAME}`;
 const PORT = process.env.PORT || 9222;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -193,6 +202,45 @@ const check = (label: string, ok: boolean, detail?: unknown) => {
     `${await tabCount()} 个标签 / ${await bar()}`
   );
   pageClient.close();
+
+  console.log("\n静音");
+  // 静音：喇叭挂在每个标签上（浏览器那样），且各管各的、互不串
+  const icon = async () => String(await evaluate('document.querySelector(".tab.active .sound").textContent'));
+  const mutedAt = async (i: number) =>
+    (await evaluate(`document.querySelectorAll(".tab")[${i}].classList.contains("muted")`)) === true;
+  const soundAt = (i: number) => `document.querySelectorAll(".tab")[${i}].querySelector(".sound")`;
+
+  const before = await icon();
+  await evaluate(`${soundAt(0)}.click()`);
+  await sleep(900);
+  check("标签上的喇叭能静音", (await icon()) !== before, `${before} → ${await icon()}`);
+  check("静音后标签带 muted 类，图标是可见的", (await mutedAt(0)) &&
+    (await evaluate('getComputedStyle(document.querySelector(".tab.active .sound")).visibility')) === "visible");
+
+  const page2 = (await targets()).find((t) => !t.url.includes("toolbar.html"));
+  if (!page2) throw new Error("没找到页面 target");
+  const page2Client = await connect(page2.webSocketDebuggerUrl);
+  await page2Client.send("Runtime.evaluate", {
+    expression: 'window.open("http://example.com/?tab=2", "_blank")',
+    userGesture: true
+  });
+  await sleep(4000);
+  page2Client.close();
+  check("新标签页默认不静音", (await icon()) === before, await icon());
+
+  // 点“别的标签”的喇叭：该静音的静音，但不能顺手把标签切过去
+  await evaluate(`${soundAt(0)}.click()`);
+  await sleep(900);
+  check("点别的标签的喇叭不会切标签", (await evaluate('document.querySelectorAll(".tab")[1].classList.contains("active")')) === true);
+  check("第一个标签已取消静音", (await mutedAt(0)) === false);
+
+  check("再静音一次依然按标签生效", (await mutedAt(1)) === false);
+  await evaluate(`${soundAt(1)}.click()`);
+  await sleep(900);
+  check("当前标签静音后互不影响", (await mutedAt(1)) && !(await mutedAt(0)));
+  await evaluate(`${soundAt(1)}.click()`);
+  await sleep(900);
+  check("取消静音后图标恢复", (await icon()) === before && !(await mutedAt(1)));
 
   client.close();
   console.log(failed ? `\n${failed} 项失败` : "\n全部通过");

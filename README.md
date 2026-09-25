@@ -13,7 +13,7 @@
 标签页，而不是新的 Electron 窗口。
 
 ```
-[ 4399 | 游戏 ]                                  ← 标签栏
+[ 🔊 4399 | 游戏 ]                               ← 标签栏
 ←  →  ⟳  [ http://4399.com                    ]  ← 工具栏
 ┌──────────────────────────────────────────────┐
 │                                              │
@@ -21,6 +21,9 @@
 │                                              │
 └──────────────────────────────────────────────┘
 ```
+
+标签上的 🔊 就是这一页的静音开关（浏览器那样：标签在出声、或者已经静音、或者鼠标悬停时
+才显示，点它切静音，每个标签各管各的）。
 
 ## 快捷键
 
@@ -31,7 +34,17 @@
 | `⌘R` / `F5` | 刷新 |
 | `⌘[` / `⌘]` | 后退 / 前进 |
 | `⌘⇧R` | 清缓存并刷新 |
+| `⌘⇧M` | 静音 / 取消静音当前标签页 |
 | `⌘⌥I` | 开发者工具 |
+
+## 静音
+
+静音按钮在**标签上**（浏览器那样）：标签在出声、已经静音、或者鼠标悬停时显示 🔊/🔇，
+点它切静音。也可以按 `⌘⇧M` 或走菜单「标签页 → 静音 / 取消静音当前标签页」。
+
+状态是按标签存的（切来切去不会串），Flash 的声音也走 renderer 的音频输出，所以
+`webContents.setAudioMuted()` 管得住。Electron 11 还没有 `audio-state-changed` 事件，
+`tabs.js` 里就每秒问一次 `isCurrentlyAudible()`（很便宜，有变化才推给工具栏）。
 
 ## 配置
 
@@ -58,9 +71,9 @@ scripts/mole.ts      dev / build / install 一条龙
 scripts/smoke-test.ts 冒烟测试（驱动真实窗口）
 src/                 app 本体，打包时整个塞进 Contents/Resources/app
   main.js            主进程入口：config、Flash 插件、开窗口、启动装配
-  tabs.js            标签页 / BrowserView / 工具栏 IPC
+  tabs.js            标签页 / BrowserView / 工具栏 IPC（含每个标签的静音与出声检测）
   shortcuts.js       应用菜单 + 全局快捷键
-  toolbar.html       标签栏 + 工具栏页面
+  toolbar.html       标签栏 + 工具栏页面（标签上的静音图标）
   config.json        启动参数
   package.json       app 元信息（productName 决定 userData 目录）
   plugins/           PepperFlashPlayer.plugin（26MB，Flash 就靠它）

@@ -18,7 +18,13 @@ function buildMenu(homeUrl) {
         label: '标签页',
         submenu: [
           { label: '新建标签页', accelerator: 'CmdOrCtrl+T', click: () => tabs.createTab(homeUrl) },
-          { label: '关闭标签页', accelerator: 'CmdOrCtrl+W', click: () => tabs.closeTab(tabs.activeIndex()) }
+          { label: '关闭标签页', accelerator: 'CmdOrCtrl+W', click: () => tabs.closeTab(tabs.activeIndex()) },
+          { type: 'separator' },
+          {
+            label: '静音 / 取消静音当前标签页',
+            accelerator: 'CmdOrCtrl+Shift+M',
+            click: () => tabs.toggleMute(tabs.activeIndex())
+          }
         ]
       },
       { role: 'windowMenu' }
