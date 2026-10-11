@@ -12,7 +12,8 @@
 3. 真正需要"提取"的核心是四件事，**目前已拿到三件半**：
    - 版本清单与资源管线（格式、哈希、URL 规则）——✅ `02-`
    - 登录协议（明文 TCP、17 字节头、命令 101/103/105/106/107）——✅ `10-`
-   - 游戏长连接协议（同一套 17 字节头 + 滚动 seq + 混淆）——✅ `11-`（部分）
+   - 游戏长连接协议（同一套 17 字节头 + `versionEvent` 滚动 seq + 混淆）——✅ `11-`
+   - 命令面：1234 条命令的 ID/中文说明/处理类总表——✅ `16-` + `re/analysis/socket-commands.json`
    - 封包混淆算法（固定密钥 XOR+折叠，已可复现）——✅ `15-` + `re/analysis/msgcrypt.py`
    - 引擎内部（Bean 容器、staticData、地图/资源路径）——✅ `12-`（地图级）
 4. **换栈的卡点不是 Electron，是 Flash 运行时**：客户端是 AVM2/AS3，
@@ -42,11 +43,12 @@
 | 微端外壳逆向 | `01-` | Electron 11.2.1 / plugin sha256 / 启动参数 |
 | 加载链 + 版本清单格式 | `02-` | sdbm 哈希、`version<ts>.swf` 格式、ext.xml/Server.xml |
 | 登录协议 | `10-` | 17 字节头、命令表、MD5×2、session |
-| 游戏长连接 | `11-` | 同构包头、`versionEvent` 滚动 seq、命令空间 |
+| 游戏长连接 | `11-` | 同构包头、`versionEvent` 滚动 seq、接收/分发路径 |
 | 引擎启动/配置/资源路径 | `12-` | MainEntry 13 参数、Bean 容器、staticData、地图组装 |
 | Flash 依赖面 + Ruffle 评估 | `13-` | Top API、socketProxy 配置、三档结论、PoC 计划 |
 | 网页 ExternalInterface 契约 | `14-` | 15 个页面函数全表、TS 最小接口、代签格式 |
 | 封包混淆算法 | `15-` | 密钥 + 算法 + Python 参考实现（往返通过） |
+| 游戏服命令总表 | `16-` | 1234 条命令（ID/中文说明/处理类）+ JSON |
 
 机器可复现部分（`re/scripts/`）：
 
