@@ -1,0 +1,3516 @@
+{
+ "tool": "rea analyze-javascript-application",
+ "rea_version": "6.4.0",
+ "evidence_id": "ev_005ae2cd17eb7d3b0d7850d142c83f0f49ea6c90b3bb98fdaf65a36b50a66d57",
+ "subject": {
+  "name": "app",
+  "digest": {
+   "sha256": "06f6ce6e777fe413f4f2e98f1051e3db3c8e6e768d71c3b482b66dc5edbb5534"
+  },
+  "format": "directory",
+  "architecture": null,
+  "local_path": "/Users/kvoon/i/mole/re/target/Mole-0.0.4.app/Contents/Resources/app"
+ },
+ "provider": {
+  "id": "rea-javascript-application",
+  "name": "REA JavaScript application analyzer",
+  "version": "1"
+ },
+ "analysis_profile": null,
+ "operation": "analyze_javascript_application",
+ "root_artifact_sha256": "06f6ce6e777fe413f4f2e98f1051e3db3c8e6e768d71c3b482b66dc5edbb5534",
+ "summary": {
+  "browser_windows": 1,
+  "explicit_web_preferences": 2,
+  "preload_entrypoints": 0,
+  "context_bridge_apis": 0,
+  "exposed_api_members": 0,
+  "ipc": {
+   "operations": 0,
+   "literal_channels": 0,
+   "dynamic_channel_operations": 0,
+   "renderer_transmissions": 0,
+   "renderer_listeners": 0,
+   "main_handlers": 0,
+   "paired_renderer_transmissions": 0,
+   "ambiguous_renderer_transmissions": 0,
+   "unpaired_literal_renderer_transmissions": 0
+  },
+  "sender_validation_observations": 0,
+  "utility_processes": 0,
+  "resolved_utility_entrypoints": 0,
+  "native_addon_bindings": 0,
+  "resolved_native_addon_bindings": 0
+ },
+ "statistics": {
+  "relevant_files": 4,
+  "nested_asar_containers": 0,
+  "text_bytes_read": 4486,
+  "invalid_utf8_files": 0,
+  "parsed_javascript_files": 1,
+  "visited_ast_nodes": 487,
+  "findings": 7,
+  "modules": 0,
+  "parse_failures": 0
+ },
+ "limitations": [
+  "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+  "Electron API identity follows proven lexical module aliases. Reassigned bindings, dynamic selections, and visibly overwritten namespace members are unresolved; missing findings do not establish absence. Arbitrary call side effects and runtime registration are not evaluated.",
+  "Electron relationships are derived from inert syntax; runtime registration, reachability, defaults, and enforcement remain unproven.",
+  "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+  "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+  "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+  "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+  "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+ ],
+ "semantic_unknowns": [
+  {
+   "node_id": "jsrg_node_5eb036681ba1e83007fbc440bf7e854d80546cd3b109e2553544a5e98b1d0efc",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /platform has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 46,
+       "column": 6
+      },
+      "end": {
+       "line": 46,
+       "column": 22
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_012c66722afdd96740dffbd1d180c57f181a9880fddf0e938e54f65cabe8fd30"
+  },
+  {
+   "node_id": "jsrg_node_71138c71ed92558d876264166742c029cf81423aaf864fb89620b5fb363f3c03",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /defaultSession/clearCache has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 121,
+       "column": 6
+      },
+      "end": {
+       "line": 121,
+       "column": 39
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_03250f2f277d08818389cb6c516af2b4c8179494065afc63889e29f01bcd6ccd"
+  },
+  {
+   "node_id": "jsrg_node_0273e098d4771878f65f359a38b36e992b00f74d024c924aa92a867ae5d65548",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Branches have incompatible values. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_0273e098d4771878f65f359a38b36e992b00f74d024c924aa92a867ae5d65548"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_6916742cd878a8f4b8a76f31ace710fa7f8efca01d167f3159cb028cd0e62444",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 9,
+       "column": 6
+      },
+      "end": {
+       "line": 9,
+       "column": 11
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_03859bd486a0519bd84a999f033703e0b9ace66c0ca08e269baedeba2910abcb"
+  },
+  {
+   "node_id": "jsrg_node_dd42c12cfb85904337a779e26885daa388a753bd79dca2bcbc92806bcf0389e6",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 53,
+       "column": 2
+      },
+      "end": {
+       "line": 53,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_04a88ef6c60811e98f0edec70c04c9be6ad0e53203dbe9142fd243257f42520c"
+  },
+  {
+   "node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 119,
+       "column": 2
+      },
+      "end": {
+       "line": 119,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_06a5c9df55c9f871de98086fe0e7e7aaa5d53626100c543bcac3e12b13090855"
+  },
+  {
+   "node_id": "jsrg_node_911c758005569c7e13e58e7eaa4323adedde3b9180425ceb988930156acabebd",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /height has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 73,
+       "column": 30
+      },
+      "end": {
+       "line": 73,
+       "column": 43
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_07a5583d0e960975ec447cbdaf845da1bd0d656af3fbc2cfcff3462996a0fa22"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 43,
+       "column": 0
+      },
+      "end": {
+       "line": 43,
+       "column": 6
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_09df3e55ca56914d9257843a76ad05525c8767011d74dcc58c5ed4a8c582c8a6"
+  },
+  {
+   "node_id": "jsrg_node_cdf5e6fb11b3e2dc63406b81ffd2651d59a1b1ef5cddeaca3242ac7ee848a964",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Binding pluginName has multiple possible assignments. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_cdf5e6fb11b3e2dc63406b81ffd2651d59a1b1ef5cddeaca3242ac7ee848a964"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_103ffd422ad01a4075e02e3e22b7f6f67c0de2596c55395fa951457b61fbfa0a",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 20,
+       "column": 4
+      },
+      "end": {
+       "line": 20,
+       "column": 14
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_0b499d2c35585115fa5ebcb976e98da9ca11ec02c40be1394fc07392e0042c91"
+  },
+  {
+   "node_id": "jsrg_node_3f68162596adbbd6214c39094c6b13832cd1aefcce636f66352a53275fb799db",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /reload has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 116,
+       "column": 6
+      },
+      "end": {
+       "line": 116,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_0e532d085448f385a529a04478aaf459a9209a6a23a7056405319b400fa151c9"
+  },
+  {
+   "node_id": "jsrg_node_e0fec70be7de93871d69658a7157d2e40ccd5de2596f66a46b0b9048bbd00663",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /register has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 66,
+       "column": 2
+      },
+      "end": {
+       "line": 66,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_0f4abd0611e6b0db2c4f877adf2b78dc25c5153d5105e8e8c468d59ffcc1ed07"
+  },
+  {
+   "node_id": "jsrg_node_f1e35bd7adc6736a4ddec40da0e796dd8e615c601424710aee56920e599e8a4e",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /on has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 43,
+       "column": 0
+      },
+      "end": {
+       "line": 43,
+       "column": 6
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_115131d0daa6f0c738c61a295dee4c1ac648ba232d3ab8bc95b18089c01b4cb5"
+  },
+  {
+   "node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 114,
+       "column": 2
+      },
+      "end": {
+       "line": 114,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_1573cd20115bb41c5aaa99f7778ec1e9f84ffe7fd235dc2ac4b3446dbde1d8af"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unresolved call target require.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 1,
+       "column": 17
+      },
+      "end": {
+       "line": 1,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_1ac419047963ea65455a5ddcb1d593f46af81f24b3751d7151d5a56f70368454"
+  },
+  {
+   "node_id": "jsrg_node_08afb4875975f3d763a2999204e11326c84d955654a415763b295aefc38bcae1",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_08afb4875975f3d763a2999204e11326c84d955654a415763b295aefc38bcae1"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 60,
+       "column": 10
+      },
+      "end": {
+       "line": 60,
+       "column": 16
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_1d4037ccfdb36ca2d2b3bbcc04d2b895f40ee2cdfe9f1326d70ebdd55c405a72"
+  },
+  {
+   "node_id": "jsrg_node_38cc302c7c02487c7983bf57c757eb9b08af380776a6593a0cddf73dfc459204",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /center has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 75,
+       "column": 6
+      },
+      "end": {
+       "line": 75,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_1d6bcb207c3c52b686eb4835b1f21ed9807a0ca5b8ebaf59e099c8962cef92bc"
+  },
+  {
+   "node_id": "jsrg_node_281997e10ad16111a5b7cbdca4ef50fa83d7f9bd83bc448e5e03fb344df8f1bd",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 122,
+       "column": 6
+      },
+      "end": {
+       "line": 122,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_20173d4c9e0a3ced7319e2766fd4b247ce248da3b14b4582af0da5e9e8bca857"
+  },
+  {
+   "node_id": "jsrg_node_e76e49be83b1bb3e31d92a01e690fee2c96021fe6f6ed47bfba1230a3a295ff3",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_e76e49be83b1bb3e31d92a01e690fee2c96021fe6f6ed47bfba1230a3a295ff3"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 3,
+       "column": 6
+      },
+      "end": {
+       "line": 3,
+       "column": 10
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_210347af0c189fd831f4046e2bb87e57d488a576f166fb261d13c07fb2f050f9"
+  },
+  {
+   "node_id": "jsrg_node_e53d409093c86f69bc5c6fabc38575a5b17be2b97433a652a8df3bff144e4e69",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /BrowserWindow has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 5,
+       "column": 22
+      },
+      "end": {
+       "line": 5,
+       "column": 44
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_228eb425679971b94a2c463288e1185abd196d09033f0dfe679b4e285e61b055"
+  },
+  {
+   "node_id": "jsrg_node_349e48cfa469fdf514804df31ad5441dda3304d58889a9f5b62f28c91b39141f",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /width has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 72,
+       "column": 29
+      },
+      "end": {
+       "line": 72,
+       "column": 41
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_25e5db014f71260ba61eee32f6a4a473b3995bf49d6371e1d7dc8e46e3960db0"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 58,
+       "column": 19
+      },
+      "end": {
+       "line": 58,
+       "column": 63
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_289eff62174d7063839f592acdcfe9b1db2bb3ce0b7eb6d20dda82897c95a8f2"
+  },
+  {
+   "node_id": "jsrg_node_ab810cdaa5d9a6560dfa63f834f32a0231ce49c473104210ec45e698518fcc09",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /setSize has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 61,
+       "column": 6
+      },
+      "end": {
+       "line": 61,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_30f9a4009419b9295d84290391953fd5df41bb80d24accc03d543d744dd0706f"
+  },
+  {
+   "node_id": "jsrg_node_85b7f9a6f8b418c655fc09580d7214572dab9af4cedce4867ec8fa0579999a64",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /app has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 4,
+       "column": 12
+      },
+      "end": {
+       "line": 4,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_31a4e0b6f6f062fae85fcef63b3ee55959bede80d4d82a3282767d79efa71910"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unresolved call target require.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 3,
+       "column": 13
+      },
+      "end": {
+       "line": 3,
+       "column": 20
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_36bd6df89382aa893c7b23e3f658f75ca428cdeb6beaa408042d8402fa1367d8"
+  },
+  {
+   "node_id": "jsrg_node_38cc302c7c02487c7983bf57c757eb9b08af380776a6593a0cddf73dfc459204",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /center has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 84,
+       "column": 6
+      },
+      "end": {
+       "line": 84,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_3b75040ec058484dd79b28ba0883527c776c05fba9be171298f72471a7be39f2"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 39,
+       "column": 0
+      },
+      "end": {
+       "line": 39,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_3ddc04c0e495ed2853301f57effceec1ce549cf9b845c8e2a5fc7686cc24fc34"
+  },
+  {
+   "node_id": "jsrg_node_0119498e7cb00101c2a6c05081863ca9ffe82b6f07e386278bb67078173d1942",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /webContents/getOwnerBrowserWindow has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 58,
+       "column": 19
+      },
+      "end": {
+       "line": 58,
+       "column": 63
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_41c30fcbf715d4b6a6f133c15b2c0441391bd9679f0d6e4c4121a1089d87be5a"
+  },
+  {
+   "node_id": "jsrg_node_c8044a5cd6ef4613f0232aa9b6e8f72221c0bcf8fbc8890f0677c93764c26343",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /floor has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 59,
+       "column": 18
+      },
+      "end": {
+       "line": 59,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_44582a4e836d529697b7ad42c4b9bc477fd2c742ab278eae68f86c56b6670982"
+  },
+  {
+   "node_id": "jsrg_node_e0fec70be7de93871d69658a7157d2e40ccd5de2596f66a46b0b9048bbd00663",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /register has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 119,
+       "column": 2
+      },
+      "end": {
+       "line": 119,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_44a2c70a7a26abe75f3c31161d1d177eabe2ce2305115a4df15fbd4e2ca14c5b"
+  },
+  {
+   "node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Call target BrowserWindow has ambiguous or unsupported assignments.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 94,
+       "column": 19
+      },
+      "end": {
+       "line": 94,
+       "column": 32
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_45870ea08813791dac60d6c0efe9ef415bf164a79ef0277a2a3df4536fbe9da0"
+  },
+  {
+   "node_id": "jsrg_node_098eb36e64744cc0d6759b3005bd5f440ca4ed0d08f1e85b46f30e45131cfa8c",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /session has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 7,
+       "column": 16
+      },
+      "end": {
+       "line": 7,
+       "column": 32
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_48a9e731d534eed2977eb84e19a2d03c0350da7e271f0e426a4bed8ad3cbf97e"
+  },
+  {
+   "node_id": "jsrg_node_ee1464c38bb1d178a13dcc960f9b09ca18bdecd4042d7211a271a6991bd443ba",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /commandLine/appendSwitch has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 38,
+       "column": 0
+      },
+      "end": {
+       "line": 38,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_4c3e1370f6cec390461d1503d4b101666a01f1f7130e8f912586cb82021b78c3"
+  },
+  {
+   "node_id": "jsrg_node_1b55d6ccbaf0c1ec78fa3c5594c58e33f267f22bad5bfc7151884cd02f8ce013",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /width has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 9,
+       "column": 14
+      },
+      "end": {
+       "line": 9,
+       "column": 33
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_4e37e816eed3642494486e568ec36c6bb72bbd5ea300a10d0bac4c364588a60b"
+  },
+  {
+   "node_id": "jsrg_node_0c411ac6d9fa3681b89dcb37ca20e54d39ba00cb4fb1a21c32c7a44c449da0be",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Branches have incompatible values. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_0c411ac6d9fa3681b89dcb37ca20e54d39ba00cb4fb1a21c32c7a44c449da0be"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_6916742cd878a8f4b8a76f31ace710fa7f8efca01d167f3159cb028cd0e62444",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 13,
+       "column": 6
+      },
+      "end": {
+       "line": 13,
+       "column": 15
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_513cfaad46f4cb56792410e33b2a5bc502bde9fd0151ffabdde24a4eeba427a4"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 59,
+       "column": 18
+      },
+      "end": {
+       "line": 59,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_5162e433726e7fba6179bf3c5f6748617faf2cd21af1c142e9d83cc1a08e445e"
+  },
+  {
+   "node_id": "jsrg_node_e0fec70be7de93871d69658a7157d2e40ccd5de2596f66a46b0b9048bbd00663",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /register has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 53,
+       "column": 2
+      },
+      "end": {
+       "line": 53,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_517ec31fc652c0adebb9e2c657214d6085abdcd0dc88565e355a90e76b561de6"
+  },
+  {
+   "node_id": "jsrg_node_ba04ad8261e7023a7b27014f4e47aa3ed6f7e790cd87846529c0e50b066840de",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /platform has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 22,
+       "column": 8
+      },
+      "end": {
+       "line": 22,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_535c65a32f608346084e16e615def58ea4e50a0967e6cedacda58f74a283aef8"
+  },
+  {
+   "node_id": "jsrg_node_38cc302c7c02487c7983bf57c757eb9b08af380776a6593a0cddf73dfc459204",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /center has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 62,
+       "column": 6
+      },
+      "end": {
+       "line": 62,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_549d2769fd6aea2b87483d6c14805467d147ee170304325f2ef25bddf94c82c6"
+  },
+  {
+   "node_id": "jsrg_node_417a734df1150b57b75f2b20046d684281a619a58a39c9dae7cc99493e2f9bc5",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /quit has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 47,
+       "column": 4
+      },
+      "end": {
+       "line": 47,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_559667b0175a7e7f0100afad4971adbf4edf2c8a66e0a4d11a209bcbd0c7529f"
+  },
+  {
+   "node_id": "jsrg_node_57ef05e4d8c784489d92be49e02bf7054596f2bec7cac8e663059655d5dbea2b",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Own property globalShortcut is unknown-coverage. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_57ef05e4d8c784489d92be49e02bf7054596f2bec7cac8e663059655d5dbea2b"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_c270de4a3d122c22b95b671bb024d6d3ac3ecc39c35c942df0d34f5eae7c8c8b",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 6,
+       "column": 6
+      },
+      "end": {
+       "line": 6,
+       "column": 20
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_576adf730e5db2d7004dc810885d901de1c8191c7f59911c0ba10563faef93f1"
+  },
+  {
+   "node_id": "jsrg_node_f1e35bd7adc6736a4ddec40da0e796dd8e615c601424710aee56920e599e8a4e",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /on has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 92,
+       "column": 0
+      },
+      "end": {
+       "line": 92,
+       "column": 6
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_5c4d81fc473f06de04a65d67ef844e5ac52f9a49d9d5c6073cbf34a4f56157e3"
+  },
+  {
+   "node_id": "jsrg_node_25647c18a289b06795f47a5229363c6b8ba951ef66df9f9e6feb4e9b695c6541",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /floor has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 72,
+       "column": 18
+      },
+      "end": {
+       "line": 72,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_5c85bebe3e3e00d2dfebd32c218b33521dbb3191cd8f38301e2ce3bec32a6254"
+  },
+  {
+   "node_id": "jsrg_node_6a1eeb3254a3eca915311a7d541323f1187875413053aa056ebaf2834d688ade",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_6a1eeb3254a3eca915311a7d541323f1187875413053aa056ebaf2834d688ade"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 2,
+       "column": 6
+      },
+      "end": {
+       "line": 2,
+       "column": 19
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_5efbd158d237a8a417f2cdbbb88cd95b382b388be9e72e3b5669e5223f6a8d6e"
+  },
+  {
+   "node_id": "jsrg_node_014a3b4e24381db62ad92151d056ad152efe8fb8d230016bd3c1f5f72d89a769",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Branches have incompatible values. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_014a3b4e24381db62ad92151d056ad152efe8fb8d230016bd3c1f5f72d89a769"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_6916742cd878a8f4b8a76f31ace710fa7f8efca01d167f3159cb028cd0e62444",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 10,
+       "column": 6
+      },
+      "end": {
+       "line": 10,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_63597e19ee26df55444f79c0132bec2a4f025bb06dc335bf01f234f585f83fec"
+  },
+  {
+   "node_id": "jsrg_node_f8a32f3144d5dfe8a5b065758970bc72b6ca64371a96c23d7a56b52a0fdb764d",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 116,
+       "column": 6
+      },
+      "end": {
+       "line": 116,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_64a5125a00fa439bbf51dfd69a218af48d2b2ff0bdb82bf6a0fc0f008b0839d8"
+  },
+  {
+   "node_id": "jsrg_node_b4c34377cd9de0fbfc7c77ece8c0643e133816b096d006c8c4ce08b4caa16966",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /height has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 10,
+       "column": 15
+      },
+      "end": {
+       "line": 10,
+       "column": 35
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_6a2f4b5518637f4f397c01bda7c3e376edfe3c31401c1c761806e4c6521ecb3a"
+  },
+  {
+   "node_id": "jsrg_node_e92e1cf3ad0ce3599cce7c54507f2e2a9d74f5234b719a045970486204dc6fcd",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /height has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 60,
+       "column": 30
+      },
+      "end": {
+       "line": 60,
+       "column": 43
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_6a6605360fac4dc941971a83f3145d2ed8bf8b0868b3be50ff1cd06feb83050b"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 74,
+       "column": 6
+      },
+      "end": {
+       "line": 74,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_71cd5816da38d25b41eed1e7f0f44e63b6b75b9d05b46bf3b9c054ae7f12be19"
+  },
+  {
+   "node_id": "jsrg_node_281997e10ad16111a5b7cbdca4ef50fa83d7f9bd83bc448e5e03fb344df8f1bd",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 121,
+       "column": 6
+      },
+      "end": {
+       "line": 121,
+       "column": 39
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_76eb7187be56e12b171b5883fc2118be288718b170e634873ad6329ccab73cf2"
+  },
+  {
+   "node_id": "jsrg_node_d95ebd3dc4dff1b88d6a13bc8224c35e3a0471cc981fb1afa5bc4a78b0fefe28",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Binding pluginVersion has multiple possible assignments. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_d95ebd3dc4dff1b88d6a13bc8224c35e3a0471cc981fb1afa5bc4a78b0fefe28"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_ab48582d3e08ef578ef5d92cfee125e5ca6b1e935a563f70bce22f7c2f7323ad",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 21,
+       "column": 4
+      },
+      "end": {
+       "line": 21,
+       "column": 17
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_795100eae1ec443306e58a0672f56cf58bf7d2adb6af55945bb8b096d1eea677"
+  },
+  {
+   "node_id": "jsrg_node_47f2de8dc85200564ab481b6fd5f11ec312cd6495d5c44141dc5092289aaf415",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Own property session is unknown-coverage. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_47f2de8dc85200564ab481b6fd5f11ec312cd6495d5c44141dc5092289aaf415"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_ea2cc430888b66535e2f399ef8748dff08a4e07cb5ae55ff2080115b3c757f9b",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 7,
+       "column": 6
+      },
+      "end": {
+       "line": 7,
+       "column": 13
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_797ad0726359a9e84c39986e2db422bc7535ff821e52757bb9679784a94b4ec0"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 72,
+       "column": 18
+      },
+      "end": {
+       "line": 72,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_79f3960cb0411e5bc9a647d16fd5a1ff97e5f5eecb2084cd5ab778a8797975f2"
+  },
+  {
+   "node_id": "jsrg_node_06730ca407a474061a7a949d46790a949a67f241abaec699a43fe6a25a314eb5",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Own property BrowserWindow is unknown-coverage. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_06730ca407a474061a7a949d46790a949a67f241abaec699a43fe6a25a314eb5"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_2fb02100c29a638d977d366f68efd3c30aee9caa11856a77332370d6fe72b63f",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 5,
+       "column": 6
+      },
+      "end": {
+       "line": 5,
+       "column": 19
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_7a3636c4baeeeb9fbd1e08d8ebfe8403adfbad4e4a46dfb4d0d908bb0a6bf0af"
+  },
+  {
+   "node_id": "jsrg_node_e01562cb0da4bd642800728e6d2ce4f6f2975228ba0082665ad7f8fbe87ebaea",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_e01562cb0da4bd642800728e6d2ce4f6f2975228ba0082665ad7f8fbe87ebaea"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 73,
+       "column": 10
+      },
+      "end": {
+       "line": 73,
+       "column": 16
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_7a437e16733bc1b756a5d4b33ef82c02de92f93a2f10466253329e0c88954238"
+  },
+  {
+   "node_id": "jsrg_node_2b8d40ddf2208f82748b437f72e726d144fd7ec42ad52d2eff437bed9ee40dcf",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_2b8d40ddf2208f82748b437f72e726d144fd7ec42ad52d2eff437bed9ee40dcf"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 71,
+       "column": 10
+      },
+      "end": {
+       "line": 71,
+       "column": 16
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_7a8259ec856e6ee146230972cc1abca05d1411da8a9ee98cbf63019cfb4e7423"
+  },
+  {
+   "node_id": "jsrg_node_4d9ccbaf7078882c00075fd574ef2cb87c355664ee5bf01b310293cba4d85a62",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /floor has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 73,
+       "column": 19
+      },
+      "end": {
+       "line": 73,
+       "column": 29
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_7ce7781431e5b61ce0642fda701d332e0462fea105803257530b3af5ca8b8c75"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 40,
+       "column": 0
+      },
+      "end": {
+       "line": 40,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_7e6ef05ce443bf7b2c08b67836e5213bec8d40358601b458e805c6581c93b87e"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 92,
+       "column": 0
+      },
+      "end": {
+       "line": 92,
+       "column": 6
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_8218d03ec3cd13ea26dcf4bc6e6c2491f5c1401253ee8b0dec76fda99fdb00c2"
+  },
+  {
+   "node_id": "jsrg_node_e0e3c80627fbf3405e474ca6e59f8874dd220212c833d74a3ef00d91f87d812b",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Own property app is unknown-coverage. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_e0e3c80627fbf3405e474ca6e59f8874dd220212c833d74a3ef00d91f87d812b"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_b41f9e6c5ec0fb99641d5681d156893aca171f119c4ae9b43eccac217118616d",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 4,
+       "column": 6
+      },
+      "end": {
+       "line": 4,
+       "column": 9
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_82caabb9387aab47ff7dd53bbed5979948fd20c7f0f917a8c2a650031d78f9e3"
+  },
+  {
+   "node_id": "jsrg_node_dd42c12cfb85904337a779e26885daa388a753bd79dca2bcbc92806bcf0389e6",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 66,
+       "column": 2
+      },
+      "end": {
+       "line": 66,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_875a228670a7ee31812183e83d7a3ee4833e1c33b16172521a7e954145d82f22"
+  },
+  {
+   "node_id": "jsrg_node_f0423109d57d93e95dafb6bf28ca3f7eac93593b16ace7d6138eca93019cc83e",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /width has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 59,
+       "column": 29
+      },
+      "end": {
+       "line": 59,
+       "column": 41
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_8958152ec82bd30faefc1fd5908c921614757bb56234b61b29e2b9ba80512473"
+  },
+  {
+   "node_id": "jsrg_node_0a5e3f9bd7881cf95fa8866d3660c639dcde47f1baff3886fb3fd03736734722",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Binding mainWindow has multiple possible assignments. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_0a5e3f9bd7881cf95fa8866d3660c639dcde47f1baff3886fb3fd03736734722"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_0ff2b3dee66db1733d71f0a97e97c7e89890f2f2d95a6dad7d81d0c2f3e6b065",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 17,
+       "column": 4
+      },
+      "end": {
+       "line": 17,
+       "column": 14
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_89fe5ef1c4cd069169ef960daf70af3583e1d2bdafe2a7d6af3da48bb6c1a3b7"
+  },
+  {
+   "node_id": "jsrg_node_f2048b318f56296b1cad6b0fd356cafc24c4b6f7f80342c161d0a363cfb224a7",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /join has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 38,
+       "column": 49
+      },
+      "end": {
+       "line": 38,
+       "column": 58
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_8c30c9a35b39653b25ad55aa58bb8227375071243080e88cff28481cf0bb9ba0"
+  },
+  {
+   "node_id": "jsrg_node_f1d53bd4c767330b0b783c599274ce0b2c7e738a0385a525311277ccd6bf7db9",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /globalShortcut has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 6,
+       "column": 23
+      },
+      "end": {
+       "line": 6,
+       "column": 46
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_8e725260a5fbe57f2d678b2af82556ced448af1e88ec66f0bd72d597e41b828a"
+  },
+  {
+   "node_id": "jsrg_node_b3188552129fcc77d10099dc78fa4cca1ab22595b110f259ae3b6f6221aed66f",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /loadURL has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 113,
+       "column": 2
+      },
+      "end": {
+       "line": 113,
+       "column": 20
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_913e27e7c5b5f06d0b03510de95667fc7d0387a73f6a45182dc1e3de4f6d186a"
+  },
+  {
+   "node_id": "jsrg_node_b42e01f9d501e9f85f8f6b16928cbd97250a034ff7d51cd6037b4bab2130e9be",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Branches have incompatible values. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_b42e01f9d501e9f85f8f6b16928cbd97250a034ff7d51cd6037b4bab2130e9be"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_6916742cd878a8f4b8a76f31ace710fa7f8efca01d167f3159cb028cd0e62444",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 12,
+       "column": 6
+      },
+      "end": {
+       "line": 12,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_914cb8914c955704304b2e4fa8302606079835fc573bfc85e4eb5e6d115b12a8"
+  },
+  {
+   "node_id": "jsrg_node_dd42c12cfb85904337a779e26885daa388a753bd79dca2bcbc92806bcf0389e6",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 79,
+       "column": 2
+      },
+      "end": {
+       "line": 79,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_957ffdb4d1bc7a6fb97cb4d1f5471cdd016cd1187e800c1f1b52158031a0cc89"
+  },
+  {
+   "node_id": "jsrg_node_ab810cdaa5d9a6560dfa63f834f32a0231ce49c473104210ec45e698518fcc09",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /setSize has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 74,
+       "column": 6
+      },
+      "end": {
+       "line": 74,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_971a3f5a69d22784467f1a68d98277abad29e52a7a039a7b9077ce1a572e87e8"
+  },
+  {
+   "node_id": "jsrg_node_bf99ee2193ca93d0e6ebba57184e13e6970db508d84cce1c1f8c159c2d3da30b",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 83,
+       "column": 6
+      },
+      "end": {
+       "line": 83,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_9c47cbfa05d6795fef49f312b0157940cbb9629c3d53a03d46ce1532e2713014"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 73,
+       "column": 19
+      },
+      "end": {
+       "line": 73,
+       "column": 29
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_9e653ce5c17b192090326b88b82cf480668b0d765d2859c204c2db1fcc249f1b"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 75,
+       "column": 6
+      },
+      "end": {
+       "line": 75,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_9ffc787180aaa5c1da30ccfa555ede79e5bfd762c9d7b1be2b640ea732e4567c"
+  },
+  {
+   "node_id": "jsrg_node_845d251bd5f339f2a67526029cdfdb32b74e688b6951e16ace5f87c247d277f3",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /appUrl has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 11,
+       "column": 15
+      },
+      "end": {
+       "line": 11,
+       "column": 35
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_a340dad11dd2acdea00e9c9ac2796cbdfc9ec6e01ec6db3241fdd65260161186"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 38,
+       "column": 0
+      },
+      "end": {
+       "line": 38,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_a5f93b786274e13b754496ba6390c9d9ad3aa1e1ec9eac13d1854f9c905716a8"
+  },
+  {
+   "node_id": "jsrg_node_417a734df1150b57b75f2b20046d684281a619a58a39c9dae7cc99493e2f9bc5",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /quit has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 138,
+       "column": 4
+      },
+      "end": {
+       "line": 138,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ac91d8761d7668ad5fe43ca235ed318e0e452338442ba2d2e459ca46913b822e"
+  },
+  {
+   "node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 113,
+       "column": 2
+      },
+      "end": {
+       "line": 113,
+       "column": 20
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ae54914478d50b04088f330513f646170c836e984d25780a2da1f733ef3705cd"
+  },
+  {
+   "node_id": "jsrg_node_20a3b90ed19300a1db097a59f1890f138645c523f08dd31ea39c99e85b17f5cf",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_20a3b90ed19300a1db097a59f1890f138645c523f08dd31ea39c99e85b17f5cf"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 58,
+       "column": 10
+      },
+      "end": {
+       "line": 58,
+       "column": 16
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_b0e7322e47119c86a795ef584b81e70b55e0f0f78f6b8cec1b697073ab96699a"
+  },
+  {
+   "node_id": "jsrg_node_402424002637fba7d76c83e35d57d1fe95978fd1b70109f427edebfd47e29e4a",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_402424002637fba7d76c83e35d57d1fe95978fd1b70109f427edebfd47e29e4a"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 59,
+       "column": 10
+      },
+      "end": {
+       "line": 59,
+       "column": 15
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_b2602bc0295f761e2499dd8ab139b58f29cc06f0c4ad73a4c4cab22b441e6296"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 38,
+       "column": 49
+      },
+      "end": {
+       "line": 38,
+       "column": 58
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_b5b84b723bfa3501802281dc7759cf8a36833ab490212689e177bb03aa6264ca"
+  },
+  {
+   "node_id": "jsrg_node_2ac9824cd1cfdb31dcbb27b0f4cde3df0c0465d9ae71930786391a7619c29e82",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported FunctionDeclaration value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_2ac9824cd1cfdb31dcbb27b0f4cde3df0c0465d9ae71930786391a7619c29e82"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_dab03b6deaf095d8d148159d53e2b8e685bb27ce3f4c99dc22002256bf03491f",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 51,
+       "column": 9
+      },
+      "end": {
+       "line": 51,
+       "column": 21
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_bae415b9a1d01d915d444895ddb73432102ba53f2bbfe89661e69c2fb2c6739c"
+  },
+  {
+   "node_id": "jsrg_node_ee1464c38bb1d178a13dcc960f9b09ca18bdecd4042d7211a271a6991bd443ba",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /commandLine/appendSwitch has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 40,
+       "column": 0
+      },
+      "end": {
+       "line": 40,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c12dc1975713c639aaaf9300be6e6608edb7aa18076c9e1f99f959b55316348b"
+  },
+  {
+   "node_id": "jsrg_node_3f68162596adbbd6214c39094c6b13832cd1aefcce636f66352a53275fb799db",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /reload has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 122,
+       "column": 6
+      },
+      "end": {
+       "line": 122,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c1e7a464e3911ebf9338e2017e4289cafb68ccadd8fde5aa7fdb299921fade65"
+  },
+  {
+   "node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 133,
+       "column": 2
+      },
+      "end": {
+       "line": 133,
+       "column": 15
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c27605d9950a60391534e5c90eaabed85130b5ddb07f92458f34fea23e365e60"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 61,
+       "column": 6
+      },
+      "end": {
+       "line": 61,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c6a351527bf4b63b094554d2726585ab5176ab24506518c4e85cd693a1762b7f"
+  },
+  {
+   "node_id": "jsrg_node_49d1e5183ad09dedfdf472d90b881b2804947ec3b547fc8bb89616e9263eae5b",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /on has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 133,
+       "column": 2
+      },
+      "end": {
+       "line": 133,
+       "column": 15
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c7682e6afbfa37571c2e550498b37a6edeeefdd52b3831210fd8e0a03657365d"
+  },
+  {
+   "node_id": "jsrg_node_8c42fdf4b44addd041ab4a36bb090264e075c98e948a6de88e1b52ea346f2189",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /resizable has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 13,
+       "column": 18
+      },
+      "end": {
+       "line": 13,
+       "column": 41
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_c81f8667648499b0d8c1e0f3b20ada0a20cac8151a54f92df1971344fc476e49"
+  },
+  {
+   "node_id": "jsrg_node_0119498e7cb00101c2a6c05081863ca9ffe82b6f07e386278bb67078173d1942",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /webContents/getOwnerBrowserWindow has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 71,
+       "column": 19
+      },
+      "end": {
+       "line": 71,
+       "column": 63
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ca5a24e07e32246644233cf2104793944a139c5ba596b73c60407f5ed166ca12"
+  },
+  {
+   "node_id": "jsrg_node_5f2247314b0b00d8b5e9fe336eec24e17940146a341936a209849c3fc4f58022",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_5f2247314b0b00d8b5e9fe336eec24e17940146a341936a209849c3fc4f58022"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 72,
+       "column": 10
+      },
+      "end": {
+       "line": 72,
+       "column": 15
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ca9c8cf9ff471237e9be220c5bb8cc2b402ba713ed0f7416d347a57335498fdc"
+  },
+  {
+   "node_id": "jsrg_node_e31d79359f2301551a22cada72d2548785f1a730124e58acde950841e9412f10",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 138,
+       "column": 4
+      },
+      "end": {
+       "line": 138,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ce0ba2c89b92aa11d60f8174f79b9d4353c78da9742f8d4f79987ba5dda90624"
+  },
+  {
+   "node_id": "jsrg_node_cbd8ca19a9c48b6d423e085f965379aaa8363251564624df94bb32aede7ae166",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /getBounds has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 58,
+       "column": 19
+      },
+      "end": {
+       "line": 58,
+       "column": 75
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_ce7585acd406ff76152f2fd2991e23938acdb905d00ae73f43e8661a55b963d4"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 60,
+       "column": 19
+      },
+      "end": {
+       "line": 60,
+       "column": 29
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_cfa7cc24e31adbf62ba0cc2d8b4161b5d250c308f76911d86f1ad32d74023048"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 71,
+       "column": 19
+      },
+      "end": {
+       "line": 71,
+       "column": 75
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_d06728ad8b90695aa6677b7c54c7819393d980d323fd1c04213feb90d3ed3840"
+  },
+  {
+   "node_id": "jsrg_node_dc348c0281a783a635970dc7cc4d638ac94cd506fdc55ea299845b88ba44f5d1",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Branches have incompatible values. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_dc348c0281a783a635970dc7cc4d638ac94cd506fdc55ea299845b88ba44f5d1"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_6916742cd878a8f4b8a76f31ace710fa7f8efca01d167f3159cb028cd0e62444",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 11,
+       "column": 6
+      },
+      "end": {
+       "line": 11,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_d2034b382b17df6df1ed1209d07aec87f3a27ca37120bc4e694da53704bfa0df"
+  },
+  {
+   "node_id": "jsrg_node_ee1464c38bb1d178a13dcc960f9b09ca18bdecd4042d7211a271a6991bd443ba",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /commandLine/appendSwitch has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 39,
+       "column": 0
+      },
+      "end": {
+       "line": 39,
+       "column": 28
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_d61189a650b16f770dd37995a7a545465a6e39cc8c416fbe3b8bbbc519bc5f8c"
+  },
+  {
+   "node_id": "jsrg_node_efff5729d8e2a59e2348cf912fe903eb9775dbb34451af38a9f422e72690d0a1",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Binding resize has multiple possible assignments. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_efff5729d8e2a59e2348cf912fe903eb9775dbb34451af38a9f422e72690d0a1"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_25d9b5a439ff7b4da67bb2adfb67fdcc814ba374c40673bf0318f74de68790ed",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 52,
+       "column": 6
+      },
+      "end": {
+       "line": 52,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_d9d4372540eb348900ab308ea3924e556187c4bac56581bbf64d8fd8786e48fb"
+  },
+  {
+   "node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 71,
+       "column": 19
+      },
+      "end": {
+       "line": 71,
+       "column": 63
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_dbdbbe0603fd8d29335b0e5667aeec9ae6de569bf03207209f512254ae81d4b2"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 58,
+       "column": 19
+      },
+      "end": {
+       "line": 58,
+       "column": 75
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_dd50af456d1cf4171277b11340e1710df13bd39fbcce283075abd9fd5ad5c4a6"
+  },
+  {
+   "node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 62,
+       "column": 6
+      },
+      "end": {
+       "line": 62,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_e0a572e668fb21eba77da9dbd3a343a9e972a1d344cf6d3c793ab4aa103eca8d"
+  },
+  {
+   "node_id": "jsrg_node_7b45d21333204e3085e7efc7d50a53f9f516b845a32e2d7c1943d7ab4e66f24a",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unresolved call target require.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 2,
+       "column": 22
+      },
+      "end": {
+       "line": 2,
+       "column": 29
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_e587344eaf4a73974489994782c92ed5b0b5976c2a2bc6ac5f994c79691ed782"
+  },
+  {
+   "node_id": "jsrg_node_ab810cdaa5d9a6560dfa63f834f32a0231ce49c473104210ec45e698518fcc09",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /setSize has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 83,
+       "column": 6
+      },
+      "end": {
+       "line": 83,
+       "column": 24
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_e9b2037eb251cbe3a526f6c7b4a6038ac8b82c34aaa340f64c3c7064cd3d2bbb"
+  },
+  {
+   "node_id": "jsrg_node_e1220c447a444b40f3b5e0c64a2a7cf6276655e54485a2fecd0945f829e0cec5",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /keyboardResizable has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 12,
+       "column": 26
+      },
+      "end": {
+       "line": 12,
+       "column": 57
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_e9e388b40aa61dd7fc70bb2988051cfdc23397c30c8f083d1689737ccc431e82"
+  },
+  {
+   "node_id": "jsrg_node_e0fec70be7de93871d69658a7157d2e40ccd5de2596f66a46b0b9048bbd00663",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /register has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 79,
+       "column": 2
+      },
+      "end": {
+       "line": 79,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_eb83853806013558d7a3f75734366a12c0f21b84ffccbefee86a3fa44b6d5987"
+  },
+  {
+   "node_id": "jsrg_node_4e16a65bd802e2466d014343dc45ad40256916141b8ca797b5e606081c0078b7",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /getBounds has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 71,
+       "column": 19
+      },
+      "end": {
+       "line": 71,
+       "column": 75
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_edc4be69924b7b2f511e9a6d475b6e2b4c9f97e5cdfd73168cfc02f60e284db4"
+  },
+  {
+   "node_id": "jsrg_node_e1bec7c77d85c2c3220d50147ceaf8462a04026d61fd6d6dc7065d8c54b0b6df",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /floor has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 60,
+       "column": 19
+      },
+      "end": {
+       "line": 60,
+       "column": 29
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_f284d92515e4de99ab9ffb1aba7442445f59925dc2f8a7dc2efa2ed306e05202"
+  },
+  {
+   "node_id": "jsrg_node_25676d4dae1a91942264037db9a74a1bc13dab67c501ed960abd75c284f7c91a",
+   "family": "data-flow",
+   "relation_kinds": [
+    "defines"
+   ],
+   "reason": "unknown-value",
+   "detail": "Unsupported CallExpression value. Unknown value at binding.",
+   "candidate_node_ids": [
+    "jsrg_node_25676d4dae1a91942264037db9a74a1bc13dab67c501ed960abd75c284f7c91a"
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_de18d917d817fb53cc01448f5062fa2377b2628afc2d736c9982c6176aad42d5",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 1,
+       "column": 6
+      },
+      "end": {
+       "line": 1,
+       "column": 14
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_f37ee7cd5f890dc3f4eabab694ef2379565686684fef0992c84b10b8c6949fac"
+  },
+  {
+   "node_id": "jsrg_node_e0fec70be7de93871d69658a7157d2e40ccd5de2596f66a46b0b9048bbd00663",
+   "family": "object-flow",
+   "relation_kinds": [
+    "reads-property"
+   ],
+   "reason": "ambiguous-target",
+   "detail": "Static read property /register has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 114,
+       "column": 2
+      },
+      "end": {
+       "line": 114,
+       "column": 25
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_fbf0860841aa4eb9b6ef76b0313a869b145f2d2c9f78e91605c4cbaff5afa237"
+  },
+  {
+   "node_id": "jsrg_node_bf99ee2193ca93d0e6ebba57184e13e6970db508d84cce1c1f8c159c2d3da30b",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 84,
+       "column": 6
+      },
+      "end": {
+       "line": 84,
+       "column": 23
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_fc0a2fec40ef346593e16e2cc1495777afde8d8cc9114231bd29df525c28f698"
+  },
+  {
+   "node_id": "jsrg_node_e21d4787a27896c0b795ff998fa5d8f633e79effdd09551803524aab7310d43f",
+   "family": "call-flow",
+   "relation_kinds": [
+    "calls"
+   ],
+   "reason": "dynamic-call",
+   "detail": "Unsupported MemberExpression call target.",
+   "candidate_node_ids": [],
+   "evidence": {
+    "context_id": "jsrg_evidence_68c741b1718365121af3c0da8c1c100a23a0b90d86945d1f804b026c37d24917",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 47,
+       "column": 4
+      },
+      "end": {
+       "line": 47,
+       "column": 12
+      }
+     }
+    }
+   },
+   "unknown_id": "jsrg_unknown_fc4a3fb2a722eb432714c06e16380a58f04a259082b627ec8db9166c51a715cb"
+  }
+ ],
+ "fingerprints": [
+  {
+   "function_node_id": "jsrg_node_dd42c12cfb85904337a779e26885daa388a753bd79dca2bcbc92806bcf0389e6",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "233656c5aedc015ed247108bb1a1c278327ee4f02c8ffb4314b8cf448ab4374a",
+    "control_flow_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "relation_shape_sha256": "d0f325a405d8a43c40c2820f6d1f0006867d4053cd55103937203f8f71828971",
+    "literal_set_sha256": "ac8e0a9dd816565fc1725192e097ce374b5e2e35174d39f53d4c0fba02ed490a",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 51,
+       "column": 0
+      },
+      "end": {
+       "line": 88,
+       "column": 1
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_05afcac130ee51d9bd5a424dd853fbf35cb1fd42197d6df35fbd9b6672e54f00",
+   "fingerprint_sha256": "cc63a20b5923a3a89cf97614864ddbe36743af6e5b31f0f7dd9ca4d47c0b7f99"
+  },
+  {
+   "function_node_id": "jsrg_node_281997e10ad16111a5b7cbdca4ef50fa83d7f9bd83bc448e5e03fb344df8f1bd",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "f78fe29d3846887f61239d1b9ccf53d710e91655656ef317b629110dc819e8e6",
+    "control_flow_sha256": "a1fe530c0824f8962d4ed46d0dbcae4d389ea7ca0c8b9412ab45fdee3bb8048f",
+    "relation_shape_sha256": "05c51bc9a7a00bc4e1fdcabdd63dd8ce2380ca3b24700f61cff600ac2c0494b3",
+    "literal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 119,
+       "column": 48
+      },
+      "end": {
+       "line": 124,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_2b9af6cd40bccf3fc18a94f24b92b00411a79d56acebb2bc2828bc0372b91168",
+   "fingerprint_sha256": "9c574dadb88b248e7512869843230c17cbb984efa396c6ebf1a853aa10dc63c8"
+  },
+  {
+   "function_node_id": "jsrg_node_f31c50a1b88383654a83eec93933ddf78c9d4f322586bc5f06c2540e7a5bafc1",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "e067dc88b17f0bf2358c0c29ff6e494cc5f87841fe580e56845568a37a932bbc",
+    "control_flow_sha256": "00e67b869e892275962f0b4399e191371489daadb8621bbc86ca29d0a2f5fd56",
+    "relation_shape_sha256": "856e93e478814ae4b70af08553f0cd848c5128f5cadc2f2df6e08d37739a5188",
+    "literal_set_sha256": "d0a5263b5dd88ea0a9546e7cb7748e500cb1084daee65cc238ec34cf14fbb044",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 66,
+       "column": 48
+      },
+      "end": {
+       "line": 78,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_4544c81a33255e5ee6af00460f54e5ee757604763ab12cdde434c1da43dbc34f",
+   "fingerprint_sha256": "087bd92ae4bc8173ae5983e8ad54ed75a66237a19af0283d8f0b8ae9cd37a533"
+  },
+  {
+   "function_node_id": "jsrg_node_bf99ee2193ca93d0e6ebba57184e13e6970db508d84cce1c1f8c159c2d3da30b",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "9bbe9683a75b004d207b3f61b0bb3a95349125574927ba5e54f710f2d0628d8d",
+    "control_flow_sha256": "00e67b869e892275962f0b4399e191371489daadb8621bbc86ca29d0a2f5fd56",
+    "relation_shape_sha256": "8b3637647356fdf27a24c67385db327a0e8c6927edf70d23df1be360f4186e5b",
+    "literal_set_sha256": "077eeeae99a53ad1a865e2eee588a3fab3014c7961b25b6226261ce63456676d",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 79,
+       "column": 48
+      },
+      "end": {
+       "line": 87,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_5b0b74d91dd1921848ecb44e5e481c70cd7591681b9a1b2dc026df201a62bb79",
+   "fingerprint_sha256": "b3acf1e80101aadf71d5278b8a15c6609863cbf001609e105b662e577cced95d"
+  },
+  {
+   "function_node_id": "jsrg_node_f8a32f3144d5dfe8a5b065758970bc72b6ca64371a96c23d7a56b52a0fdb764d",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "5e6bd3cf0bbc61c7c4f7b88d0270e98f479cbf3c6f4dddc2e5338833e02ee6d3",
+    "control_flow_sha256": "a1fe530c0824f8962d4ed46d0dbcae4d389ea7ca0c8b9412ab45fdee3bb8048f",
+    "relation_shape_sha256": "ccec1f79443e9e490716ecbf3b187a9f7e7523f3c52163325d441b7e3404ca1b",
+    "literal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 114,
+       "column": 32
+      },
+      "end": {
+       "line": 118,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_6344531333c9d988db57cbd275a10d0c0bc4a79c7ba1d3108f6de35a0323671a",
+   "fingerprint_sha256": "83507496ab8bcfa1adbd88d1bca13a5d2ca7d3a3e97a5e14240c381e28112248"
+  },
+  {
+   "function_node_id": "jsrg_node_e31d79359f2301551a22cada72d2548785f1a730124e58acde950841e9412f10",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "6677cfe83981ef85b4c1ed307ac542bd9675dbcf4a9a27deb916b92169e7e2b2",
+    "control_flow_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "relation_shape_sha256": "ccec1f79443e9e490716ecbf3b187a9f7e7523f3c52163325d441b7e3404ca1b",
+    "literal_set_sha256": "53b41ab0dae62befcb8708620b6d14794a24fedad6c24c03dd01e51fa698ff0b",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 133,
+       "column": 26
+      },
+      "end": {
+       "line": 139,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_6b9a1e9592c66ae0a52a91d3fe7413fd13ef016cd0fa6abc53c52f44b400ddf8",
+   "fingerprint_sha256": "67d8436569ef848f2248053ed91504ba70ba46009968fa159e0660e782e7b926"
+  },
+  {
+   "function_node_id": "jsrg_node_41cdd0fee7c203015cd13d8d8f8ec8772bc57e4ea395be0d1ee50ce858fdc77f",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "77ef307fd35c3fe2ac67ae1568a12b374ead109a9731e67ca94ca1a349e8f4c7",
+    "control_flow_sha256": "a1fe530c0824f8962d4ed46d0dbcae4d389ea7ca0c8b9412ab45fdee3bb8048f",
+    "relation_shape_sha256": "f4f5dc817af21d416b20d95b639173581322cf12579e34f91701972919bbf1c8",
+    "literal_set_sha256": "d2b67eb262eee92c24256bfc7a48cdeac5b860246d87e3e7a835cc84d6a09956",
+    "effects": [
+     "event"
+    ]
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 92,
+       "column": 16
+      },
+      "end": {
+       "line": 140,
+       "column": 1
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_965538e8f8994476157ba0703a60ffd4c119c2e81ddef9cdce46bcfb14f45f7d",
+   "fingerprint_sha256": "9b71fa306de2050905f803a88df6330d07a647320beacbc50dd6ffa054e3c004"
+  },
+  {
+   "function_node_id": "jsrg_node_e21d4787a27896c0b795ff998fa5d8f633e79effdd09551803524aab7310d43f",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "dd1bad6b4ba1e31286ff3334ebdcd0b7b68488f0f9cc3d7376ab31e7318ad6f2",
+    "control_flow_sha256": "a1fe530c0824f8962d4ed46d0dbcae4d389ea7ca0c8b9412ab45fdee3bb8048f",
+    "relation_shape_sha256": "3e699d34bce307d8ebc676cc7c382cbb516c10171ab75974906e13ddd9e9ca38",
+    "literal_set_sha256": "bad308e6cd35419e295d01067e13525239606324c708ecb936e91d7b6a2ef5a5",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 43,
+       "column": 28
+      },
+      "end": {
+       "line": 49,
+       "column": 1
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_c45d90b79468ca2b9f3a7d0c02ec955803047819fab2efa6c4a2f56dc799eec3",
+   "fingerprint_sha256": "101fbe2371fe7c7b67661cacd14fd5b56415c51ee80eaaf5b8576b586606c7df"
+  },
+  {
+   "function_node_id": "jsrg_node_c713e8768b9b20bcfb8b2a1e3cc58c0a661bde8bfd19e9048889743c0f279e50",
+   "algorithm": "rea.javascript-semantic-function",
+   "status": "complete",
+   "components": {
+    "parameter_arity": 0,
+    "normalized_ast_sha256": "bcea83a654b54f456355a0348b16aab0677831f3a143ca0c87f581913af55e8f",
+    "control_flow_sha256": "00e67b869e892275962f0b4399e191371489daadb8621bbc86ca29d0a2f5fd56",
+    "relation_shape_sha256": "856e93e478814ae4b70af08553f0cd848c5128f5cadc2f2df6e08d37739a5188",
+    "literal_set_sha256": "d0a5263b5dd88ea0a9546e7cb7748e500cb1084daee65cc238ec34cf14fbb044",
+    "effects": []
+   },
+   "limitations": [
+    "The fingerprint is a static candidate and does not prove behavioral equivalence."
+   ],
+   "evidence": {
+    "context_id": "jsrg_evidence_cf27077393c17d7e41d3ab1edaeef4cb3e3c0e23ba732665909282dbccede357",
+    "location": {
+     "available": true,
+     "value": {
+      "kind": "source-range",
+      "source": "main.js",
+      "start": {
+       "line": 53,
+       "column": 48
+      },
+      "end": {
+       "line": 65,
+       "column": 3
+      }
+     }
+    }
+   },
+   "fingerprint_id": "jsrg_fingerprint_fc0b37605ed609bc28d31a6ab7323dd097ce576d1b1ebc446eb24d0c85b2dff2",
+   "fingerprint_sha256": "b4c6fa92b4387b1c48dcbf48a1b2894cd7377e6811241f6ec979defee5b5caa2"
+  }
+ ]
+}

@@ -9,3 +9,11 @@ dist/
 
 # bun 依赖（只有类型检查用）
 node_modules/
+
+# Reverse-engineering workspace: large extracted targets stay local
+re/target/
+re/evidence/*.full.json
+re/evidence/*.json
+!re/evidence/*.summary.json
+re/tools/
+re/evidence/*.err
